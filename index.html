@@ -96,10 +96,7 @@
   .card h3 { color: #c6a664; font-size: 20px; margin-bottom: 14px; letter-spacing: 1px; }
   .card p { font-size: 15px; color: #b4b4b4; }
   #featured { background: #0a0e13; }
-  .featured-single {
-    max-width: 760px;
-    margin: 0 auto;
-  }
+  .featured-single { max-width: 760px; margin: 0 auto; }
   .f-card {
     background: #151b24;
     border: 1px solid rgba(198,166,100,.22);
@@ -113,13 +110,7 @@
     border-color: #c6a664;
     box-shadow: 0 12px 34px rgba(198,166,100,.18);
   }
-  .f-main {
-    width: 100%;
-    height: 380px;
-    object-fit: cover;
-    display: block;
-    transition: opacity .2s;
-  }
+  .f-main { width: 100%; height: 380px; object-fit: cover; display: block; transition: opacity .2s; }
   .f-thumbs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -138,17 +129,9 @@
     transition: .2s;
   }
   .f-thumbs img:hover { opacity: .8; }
-  .f-thumbs img.active {
-    outline: 2px solid #c6a664;
-    outline-offset: -2px;
-  }
+  .f-thumbs img.active { outline: 2px solid #c6a664; outline-offset: -2px; }
   .f-body { padding: 22px 24px 26px; }
-  .f-body h3 {
-    color: #c6a664;
-    font-size: 19px;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-  }
+  .f-body h3 { color: #c6a664; font-size: 19px; margin-bottom: 12px; letter-spacing: 1px; }
   .f-body p { font-size: 15px; color: #b4b4b4; }
   .f-tag {
     display: inline-block;
@@ -204,21 +187,21 @@
   <h2 class="sec-title">老K甄选<span class="line"></span></h2>
   <div class="featured-single">
     <div class="f-card">
-      <!-- 头图：150号 -->
-      <img class="f-main" src="150号.jpg" alt="老K甄选" loading="lazy">
+      <!-- 关键改动：路径前加了 精选三/ -->
+      <img class="f-main" src="精选三/150号.jpg" alt="老K甄选">
       <div class="f-thumbs">
-        <img src="181号.jpg" alt="181号" loading="lazy">
-        <img src="182号.jpg" alt="182号" loading="lazy">
-        <img src="186号.jpg" alt="186号" loading="lazy">
-        <img src="191号.jpg" alt="191号" loading="lazy">
-        <img src="308号.jpg" alt="308号" loading="lazy">
-        <img src="318号.jpg" alt="318号" loading="lazy">
-        <img src="318号2.jpg" alt="318号2" loading="lazy">
-        <img src="331号.jpg" alt="331号" loading="lazy">
-        <img src="350号.jpg" alt="350号" loading="lazy">
-        <img src="350号2.jpg" alt="350号2" loading="lazy">
-        <img src="777号.jpg" alt="777号" loading="lazy">
-        <img src="888号.jpg" alt="888号" loading="lazy">
+        <img src="精选三/181号.jpg" alt="181号">
+        <img src="精选三/182号.jpg" alt="182号">
+        <img src="精选三/186号.jpg" alt="186号">
+        <img src="精选三/191号.jpg" alt="191号">
+        <img src="精选三/308号.jpg" alt="308号">
+        <img src="精选三/318号.jpg" alt="318号">
+        <img src="精选三/318号2.jpg" alt="318号2">
+        <img src="精选三/331号.jpg" alt="331号">
+        <img src="精选三/350号.jpg" alt="350号">
+        <img src="精选三/350号2.jpg" alt="350号2">
+        <img src="精选三/777号.jpg" alt="777号">
+        <img src="精选三/888号.jpg" alt="888号">
       </div>
       <div class="f-body">
         <h3>老K甄选</h3>
@@ -263,12 +246,10 @@
 <footer>
   老K 个人主页 · 版权所有 © 2026 · 保留最终解释权
 </footer>
-
 <script>
 document.querySelectorAll('.f-thumbs').forEach(function (thumbs) {
   var mainImg = thumbs.parentElement.querySelector('.f-main');
   if (!mainImg) return;
-
   thumbs.querySelectorAll('img').forEach(function (thumb) {
     thumb.addEventListener('click', function () {
       mainImg.style.opacity = 0;
@@ -277,10 +258,7 @@ document.querySelectorAll('.f-thumbs').forEach(function (thumbs) {
         mainImg.alt = thumb.alt || mainImg.alt;
         mainImg.style.opacity = 1;
       }, 150);
-
-      thumbs.querySelectorAll('img').forEach(function (t) {
-        t.classList.remove('active');
-      });
+      thumbs.querySelectorAll('img').forEach(function (t) { t.classList.remove('active'); });
       thumb.classList.add('active');
     });
   });
