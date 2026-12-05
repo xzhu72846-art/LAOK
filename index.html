@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老K预约 | 上海本地服务</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0d1117;
+    color: #e6e6e6;
+    line-height: 1.8;
+  }
+  /* 顶部导航 */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(13,17,23,.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(198,166,100,.3);
+    z-index: 100;
+  }
+  .nav .logo { font-size: 20px; font-weight: 700; color: #c6a664; letter-spacing: 2px; }
+  .nav ul { display: flex; gap: 26px; list-style: none; }
+  .nav ul a { color: #cfcfcf; text-decoration: none; font-size: 15px; transition: .2s; }
+  .nav ul a:hover { color: #c6a664; }
+  /* 首屏 */
+  .hero {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    background:
+      linear-gradient(rgba(13,17,23,.72), rgba(13,17,23,.88)),
+      url("https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=1600&q=80") center/cover no-repeat;
+  }
+  .hero h1 { font-size: 46px; color: #fff; letter-spacing: 4px; margin-bottom: 18px; }
+  .hero h1 span { color: #c6a664; }
+  .hero p { font-size: 18px; color: #d0d0d0; max-width: 620px; margin-bottom: 34px; }
+  .btn {
+    display: inline-block;
+    padding: 13px 42px;
+    border: 1px solid #c6a664;
+    color: #c6a664;
+    text-decoration: none;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    transition: .25s;
+  }
+  .btn:hover { background: #c6a664; color: #0d1117; }
+  /* 通用区块 */
+  section { padding: 90px 40px; }
+  .sec-title {
+    text-align: center;
+    font-size: 30px;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+  }
+  .sec-title .line {
+    display: block; width: 60px; height: 3px;
+    background: #c6a664;
+    margin: 16px auto 50px;
+  }
+  .sec-title::before { content: "◈ "; color: #c6a664; font-size: 20px; }
+  /* 关于我 */
+  .about-box {
+    max-width: 820px; margin: 0 auto;
+    background: #151b24;
+    border-left: 3px solid #c6a664;
+    padding: 38px 42px;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #cfcfcf;
+  }
+  .about-box strong { color: #c6a664; }
+  /* 服务卡片 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #151b24;
+    border: 1px solid rgba(198,166,100,.25);
+    border-radius: 8px;
+    padding: 30px 26px;
+    transition: .28s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: #c6a664;
+    box-shadow: 0 10px 30px rgba(198,166,100,.15);
+  }
+  .card h3 { color: #c6a664; font-size: 20px; margin-bottom: 14px; letter-spacing: 1px; }
+  .card p { font-size: 15px; color: #b4b4b4; }
+
+  /* ===== 老K精选 ===== */
+  #featured { background: #0a0e13; }
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .f-card {
+    background: #151b24;
+    border: 1px solid rgba(198,166,100,.22);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .28s;
+    display: flex;
+    flex-direction: column;
+  }
+  .f-card:hover {
+    transform: translateY(-6px);
+    border-color: #c6a664;
+    box-shadow: 0 12px 34px rgba(198,166,100,.18);
+  }
+  .f-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .f-body { padding: 22px 24px 26px; }
+  .f-body h3 {
+    color: #c6a664;
+    font-size: 19px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+  }
+  .f-body p { font-size: 15px; color: #b4b4b4; }
+  .f-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #0d1117;
+    background: linear-gradient(90deg,#c6a664,#e0c88a);
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  /* 联系方式 */
+  .contact { text-align: center; background: #0a0e13; }
+  .contact p { margin: 8px 0; color: #cfcfcf; font-size: 16px; }
+  .contact .wechat {
+    display: inline-block; margin: 16px 0 4px;
+    padding: 14px 30px;
+    background: linear-gradient(90deg,#c6a664,#e0c88a);
+    color: #0d1117; font-weight: 700;
+    border-radius: 6px; font-size: 18px; letter-spacing: 2px;
+  }
+  footer { text-align: center; padding: 28px; font-size: 13px; color: #666; border-top: 1px solid #1f262f; }
+  /* 手机适配 */
+  @media (max-width: 768px) {
+    .nav { padding: 12px 18px; }
+    .nav ul { display: none; }
+    .hero h1 { font-size: 30px; letter-spacing: 2px; }
+    .hero p { font-size: 15px; }
+    section { padding: 60px 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .sec-title { font-size: 24px; }
+    .about-box { padding: 26px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="logo">老K · 预约</div>
+  <ul>
+    <li><a href="#hero">首页</a></li>
+    <li><a href="#featured">老K精选</a></li>
+    <li><a href="#about">关于我</a></li>
+    <li><a href="#service">服务保障</a></li>
+    <li><a href="#contact">联系方式</a></li>
+  </ul>
+</nav>
+
+<!-- 首屏 -->
+<div class="hero" id="hero">
+  <h1>上海 <span>老K</span> 预约</h1>
+  <p>从业十年有余，从会所到 SAP，真诚才是必杀技。<br>售后有保障，有投诉必响应。</p>
+  <a href="#contact" class="btn">立即预约</a>
+</div>
+
+<!-- 老K精选 -->
+<section id="featured">
+  <h2 class="sec-title">老K精选<span class="line"></span></h2>
+  <div class="featured-grid">
+
+    <!-- 子栏 1 -->
+    <div class="f-card">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="精选一">
+      <div class="f-body">
+        <h3>精选项目一</h3>
+        <p>这里写这个子栏的介绍。比如项目特点、适合人群、注意事项，两三句话即可。</p>
+        <span class="f-tag">推荐</span>
+      </div>
+    </div>
+
+    <!-- 子栏 2 -->
+    <div class="f-card">
+      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80" alt="精选二">
+      <div class="f-body">
+        <h3>精选项目二</h3>
+        <p>这里写这个子栏的介绍。可以放门店、老师、环境的说明，也可以写预约须知。</p>
+        <span class="f-tag">热门</span>
+      </div>
+    </div>
+
+    <!-- 子栏 3 -->
+    <div class="f-card">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="精选三">
+      <div class="f-body">
+        <h3>精选项目三</h3>
+        <p>这里写这个子栏的介绍。想加几个就复制一段整块卡片，改图和字就行。</p>
+        <span class="f-tag">新品</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 关于我 -->
+<section id="about">
+  <h2 class="sec-title">关于我<span class="line"></span></h2>
+  <div class="about-box">
+    老K，从业至今 <strong>10 年有余</strong>，从前在会所，现在做 SAP 相关，一路走来坚持一个原则：<strong>真诚才是必杀技</strong>。<br><br>
+    这些年处理过的售后不在少数，主要针对<strong>老师收小费、忽悠加钟、出工不出力、敷衍了事、项目时间过短</strong>这些问题。只要通过我这边预约，<strong>有投诉，必有响应</strong>——这是你直接到店处理不了的，直接跟店里投诉，往往只会被忽悠了事。<br><br>
+    更何况现在很多店家为了安全，很多已不对外接待。找我预约，<strong>本人全程跟踪式服务</strong>，让你没有后顾之忧。
+  </div>
+</section>
+
+<!-- 服务保障 -->
+<section id="service">
+  <h2 class="sec-title">服务保障<span class="line"></span></h2>
+  <div class="cards">
+    <div class="card">
+      <h3>① 售后有保障</h3>
+      <p>不强制加钟、不诱导充卡。推荐的项目，该有的服务必须有。通过我预约，售后问题本人负责到底，绝不墨迹。</p>
+    </div>
+    <div class="card">
+      <h3>② 投诉必响应</h3>
+      <p>老师收小费、忽悠加钟、出工不出力、项目时间过短等，只要是你从我这预约的，有投诉，必有响应，全程跟进处理。</p>
+    </div>
+    <div class="card">
+      <h3>③ 全程跟踪服务</h3>
+      <p>从预约到结束，本人全程跟踪，不让店家一句话把你打发。现在很多店不对外接待，找我预约更省心。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section class="contact" id="contact">
+  <h2 class="sec-title">联系方式<span class="line"></span></h2>
+  <div class="wechat">微信：JN2026188</div>
+  <p>📍 中国 · 上海</p>
+  <p>📱 预约请加微信，报来意直接说需求</p>
+  <p>🕐 接待时间：Mon–Fri 12:00–02:00</p>
+</section>
+
+<footer>
+  老K 个人主页 · 版权所有 © 2026 · 保留最终解释权
+</footer>
+
+</body>
+</html>
