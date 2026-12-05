@@ -6,6 +6,7 @@
 <title>老K预约 | 上海本地服务</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     background: #0d1117;
@@ -99,14 +100,10 @@
   }
   .card h3 { color: #c6a664; font-size: 20px; margin-bottom: 14px; letter-spacing: 1px; }
   .card p { font-size: 15px; color: #b4b4b4; }
-
-  /* ===== 老K精选 ===== */
+  /* ===== 老K甄选 ===== */
   #featured { background: #0a0e13; }
-  .featured-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 28px;
-    max-width: 1080px;
+  .featured-single {
+    max-width: 760px;
     margin: 0 auto;
   }
   .f-card {
@@ -119,15 +116,39 @@
     flex-direction: column;
   }
   .f-card:hover {
-    transform: translateY(-6px);
     border-color: #c6a664;
     box-shadow: 0 12px 34px rgba(198,166,100,.18);
   }
-  .f-card img {
+  /* 头图 */
+  .f-main {
     width: 100%;
-    height: 200px;
+    height: 380px;
     object-fit: cover;
     display: block;
+    transition: opacity .2s;
+  }
+  /* 小图区 */
+  .f-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 6px;
+    background: #0f141b;
+  }
+  .f-thumbs img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .2s;
+  }
+  .f-thumbs img:hover { opacity: .8; }
+  .f-thumbs img.active {
+    outline: 2px solid #c6a664;
+    outline-offset: -2px;
   }
   .f-body { padding: 22px 24px 26px; }
   .f-body h3 {
@@ -166,71 +187,55 @@
     .hero p { font-size: 15px; }
     section { padding: 60px 20px; }
     .cards { grid-template-columns: 1fr; }
-    .featured-grid { grid-template-columns: 1fr; }
     .sec-title { font-size: 24px; }
     .about-box { padding: 26px 22px; }
+    .f-main { height: 240px; }
+    .f-thumbs { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
 <body>
-
 <!-- 导航 -->
 <nav class="nav">
   <div class="logo">老K · 预约</div>
   <ul>
     <li><a href="#hero">首页</a></li>
-    <li><a href="#featured">老K精选</a></li>
+    <li><a href="#featured">老K甄选</a></li>
     <li><a href="#about">关于我</a></li>
     <li><a href="#service">服务保障</a></li>
     <li><a href="#contact">联系方式</a></li>
   </ul>
 </nav>
-
 <!-- 首屏 -->
 <div class="hero" id="hero">
   <h1>上海 <span>老K</span> 预约</h1>
   <p>从业十年有余，从会所到 SAP，真诚才是必杀技。<br>售后有保障，有投诉必响应。</p>
   <a href="#contact" class="btn">立即预约</a>
 </div>
-
-<!-- 老K精选 -->
+<!-- 老K甄选 -->
 <section id="featured">
-  <h2 class="sec-title">老K精选<span class="line"></span></h2>
-  <div class="featured-grid">
-
-    <!-- 子栏 1 -->
+  <h2 class="sec-title">老K甄选<span class="line"></span></h2>
+  <div class="featured-single">
     <div class="f-card">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="精选一">
+      <img class="f-main" src="img/k1.jpg" alt="老K甄选" loading="lazy">
+      <div class="f-thumbs">
+        <img src="img/k2.jpg" alt="甄选图2" loading="lazy">
+        <img src="img/k3.jpg" alt="甄选图3" loading="lazy">
+        <img src="img/k4.jpg" alt="甄选图4" loading="lazy">
+        <img src="img/k5.jpg" alt="甄选图5" loading="lazy">
+        <img src="img/k6.jpg" alt="甄选图6" loading="lazy">
+        <img src="img/k7.jpg" alt="甄选图7" loading="lazy">
+        <img src="img/k8.jpg" alt="甄选图8" loading="lazy">
+        <img src="img/k9.jpg" alt="甄选图9" loading="lazy">
+      </div>
       <div class="f-body">
-        <h3>精选项目一</h3>
-        <p>这里写这个子栏的介绍。比如项目特点、适合人群、注意事项，两三句话即可。</p>
-        <span class="f-tag">推荐</span>
+        <h3>老K甄选</h3>
+        <p>十年从业，精挑细选。图片为实拍，真诚不套路，售后有保障。</p>
+        <span class="f-tag">精选推荐</span>
       </div>
     </div>
-
-    <!-- 子栏 2 -->
-    <div class="f-card">
-      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80" alt="精选二">
-      <div class="f-body">
-        <h3>精选项目二</h3>
-        <p>这里写这个子栏的介绍。可以放门店、老师、环境的说明，也可以写预约须知。</p>
-        <span class="f-tag">热门</span>
-      </div>
-    </div>
-
-    <!-- 子栏 3 -->
-    <div class="f-card">
-      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="精选三">
-      <div class="f-body">
-        <h3>精选项目三</h3>
-        <p>这里写这个子栏的介绍。想加几个就复制一段整块卡片，改图和字就行。</p>
-        <span class="f-tag">新品</span>
-      </div>
-    </div>
-
   </div>
 </section>
-
 <!-- 关于我 -->
 <section id="about">
   <h2 class="sec-title">关于我<span class="line"></span></h2>
@@ -240,7 +245,6 @@
     更何况现在很多店家为了安全，很多已不对外接待。找我预约，<strong>本人全程跟踪式服务</strong>，让你没有后顾之忧。
   </div>
 </section>
-
 <!-- 服务保障 -->
 <section id="service">
   <h2 class="sec-title">服务保障<span class="line"></span></h2>
@@ -259,20 +263,39 @@
     </div>
   </div>
 </section>
-
 <!-- 联系 -->
 <section class="contact" id="contact">
   <h2 class="sec-title">联系方式<span class="line"></span></h2>
-    <div class="wechat">微信：JN2026188</div>
-  <p>QQ：3458181588</p>
+  <div class="wechat">微信：JN2026188</div>
   <p>📍 中国 · 上海</p>
   <p>📱 预约请加微信，报来意直接说需求</p>
   <p>🕐 接待时间：Mon–Fri 12:00–02:00</p>
 </section>
-
 <footer>
   老K 个人主页 · 版权所有 © 2026 · 保留最终解释权
 </footer>
 
+<script>
+document.querySelectorAll('.f-thumbs').forEach(function (thumbs) {
+  var mainImg = thumbs.parentElement.querySelector('.f-main');
+  if (!mainImg) return;
+
+  thumbs.querySelectorAll('img').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      mainImg.style.opacity = 0;
+      setTimeout(function () {
+        mainImg.src = thumb.src;
+        mainImg.alt = thumb.alt || mainImg.alt;
+        mainImg.style.opacity = 1;
+      }, 150);
+
+      thumbs.querySelectorAll('img').forEach(function (t) {
+        t.classList.remove('active');
+      });
+      thumb.classList.add('active');
+    });
+  });
+});
+</script>
 </body>
 </html>
